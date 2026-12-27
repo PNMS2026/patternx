@@ -4,16 +4,16 @@
 
 ### XAUUSD & BTC AI Pattern Recognition & Liquidity Analysis Terminal
 
-[![Vite 5](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Express](https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![WebSocket](https://img.shields.io/badge/WebSocket-Live%20Feed-010101?style=for-the-badge&logo=socketdotio&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
-[![Lightweight Charts](https://img.shields.io/badge/TradingView-Lightweight%20Charts-2962FF?style=for-the-badge&logo=tradingview&logoColor=white)](https://www.tradingview.com/lightweight-charts/)
-[![Python MT5](https://img.shields.io/badge/MT5%20Bridge-Python%20Optional-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.metatrader5.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
+[![Vite 5](./assets/badges/vite.svg)](https://vite.dev/)
+[![Express](./assets/badges/express.svg)](https://expressjs.com/)
+[![WebSocket](./assets/badges/websocket.svg)](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
+[![Lightweight Charts](./assets/badges/tradingview.svg)](https://www.tradingview.com/lightweight-charts/)
+[![Python MT5](./assets/badges/mt5-bridge.svg)](https://www.metatrader5.com/)
+[![License: MIT](./assets/badges/license-mit.svg)](./LICENSE)
 
-[![GitHub Stars](https://img.shields.io/github/stars/PNMS2026/patternx?style=flat-square)](https://github.com/PNMS2026/patternx/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/PNMS2026/patternx?style=flat-square)](https://github.com/PNMS2026/patternx/issues)
-[![Last Commit](https://img.shields.io/github/last-commit/PNMS2026/patternx?style=flat-square)](https://github.com/PNMS2026/patternx/commits/main)
+[![GitHub Stars](https://badgen.net/github/stars/PNMS2026/patternx?icon=github&color=blue)](https://github.com/PNMS2026/patternx/stargazers)
+[![GitHub Issues](https://badgen.net/github/open-issues/PNMS2026/patternx?icon=github&color=orange)](https://github.com/PNMS2026/patternx/issues)
+[![Last Commit](https://badgen.net/github/last-commit/PNMS2026/patternx?icon=github&color=green)](https://github.com/PNMS2026/patternx/commits/main)
 
 **25 Chart & Candlestick Patterns • 5 SMC Liquidity Detectors • Built-In Backtester • Bundled OHLC Data • Optional MT5 & AI Panel**
 
