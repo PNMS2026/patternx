@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatternX — XAUUSD & BTC Pattern Recognition System</title>
+  <meta name="description" content="AI-powered pattern recognition system for Gold (XAUUSD) and Bitcoin (BTC). Detects candlestick patterns, chart patterns, and liquidity structures with 3-year backtested success rates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/index.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header" class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <h1 class="logo-text">Pattern<span class="gold">X</span></h1>
+        </div>
+        <div class="header-status" id="statusIndicator">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-text" id="statusText">Connecting...</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="symbol-tabs" id="symbolTabs">
+          <button class="symbol-tab active" data-symbol="XAUUSD">
+            <span class="symbol-icon">🥇</span>
+            <span>XAUUSD</span>
+            <span class="symbol-price" id="priceXAUUSD">—</span>
+          </button>
+          <button class="symbol-tab" data-symbol="BTCUSD">
+            <span class="symbol-icon">₿</span>
+            <span>BTCUSD</span>
+            <span class="symbol-price" id="priceBTCUSD">—</span>
+          </button>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="timeframe-selector" id="timeframeTabs">
+          <button class="tf-btn" data-tf="5m">5M</button>
+          <button class="tf-btn" data-tf="15m">15M</button>
+          <button class="tf-btn active" data-tf="1h">1H</button>
+          <button class="tf-btn" data-tf="4h">4H</button>
+          <button class="tf-btn" data-tf="1d">1D</button>
+        </div>
+        <button class="btn-refresh" id="btnRefresh" title="Refresh Data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Left Column: Chart + Pattern Table -->
+      <div class="left-column">
+        <!-- Chart Area -->
+        <section class="panel chart-panel" id="chartPanel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              Price Chart
+            </h2>
+            <div class="chart-controls">
+              <label class="toggle-label">
+                <input type="checkbox" id="showPatterns" checked /> Patterns
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="showLiquidity" checked /> Liquidity
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="showVolume" checked /> Volume
+              </label>
+            </div>
+          </div>
+          <div id="chartContainer" class="chart-container"></div>
+        </section>
+
+        <!-- Filter Bar -->
+        <section class="panel filter-bar" id="filterBar">
+          <div class="filter-group">
+            <label class="filter-label">Min Success Rate</label>
+            <div class="range-wrapper">
+              <input type="range" id="minRateSlider" min="0" max="100" value="60" />
+              <span class="range-value" id="minRateValue">60%</span>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Direction</label>
+            <div class="btn-group" id="directionFilter">
+              <button class="filter-btn active" data-value="all">All</button>
+              <button class="filter-btn" data-value="bullish">🟢 Bullish</button>
+              <button class="filter-btn" data-value="bearish">🔴 Bearish</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Type</label>
+            <div class="btn-group" id="typeFilter">
+              <button class="filter-btn active" data-value="all">All</button>
+              <button class="filter-btn" data-value="candlestick">Candlestick</button>
+              <button class="filter-btn" data-value="chart">Chart</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pattern Table -->
+        <section class="panel table-panel" id="patternTablePanel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              Detected Patterns
+            </h2>
+            <span class="badge" id="patternCount">0</span>
+          </div>
+          <div class="table-wrapper" id="patternTableWrapper">
+            <table class="data-table" id="patternTable">
+              <thead>
+                <tr>
+                  <th data-sort="patternName">Pattern</th>
+                  <th data-sort="direction">Dir</th>
+                  <th data-sort="successRate">Success Rate</th>
+                  <th data-sort="totalOccurrences"># Trades</th>
+                  <th data-sort="avgReturn">Avg Return</th>
+                  <th data-sort="avgRiskReward">R:R</th>
+                  <th data-sort="profitFactor">PF</th>
+                  <th data-sort="expectancy">Expect.</th>
+                </tr>
+              </thead>
+              <tbody id="patternTableBody">
+                <tr><td colspan="8" class="empty-state">Loading patterns...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Stats + AI + Liquidity -->
+      <div class="right-column">
+        <!-- Stats Panel -->
+        <section class="panel stats-panel" id="statsPanel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              Top Performers
+            </h2>
+          </div>
+          <div class="stats-content" id="statsContent">
+            <div class="stats-loading">Analyzing patterns...</div>
+          </div>
+        </section>
+
+        <!-- AI Panel -->
+        <section class="panel ai-panel" id="aiPanel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path><path d="M11 17v.01"></path><path d="M7 14v.01"></path></svg>
+              AI Analysis
+            </h2>
+            <div class="ai-tabs">
+              <button class="ai-tab active" data-provider="gemini">🔮 Gemini</button>
+              <button class="ai-tab" data-provider="nvidia">🟢 NVIDIA</button>
+            </div>
+          </div>
+          <div class="ai-content" id="aiContent">
+            <div class="ai-placeholder">
+              <p>Click analyze to get AI-powered market insights</p>
+              <button class="btn btn-primary" id="btnAnalyze">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                Analyze Market
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Liquidity Panel -->
+        <section class="panel liquidity-panel" id="liquidityPanel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+              Liquidity & SMC
+            </h2>
+          </div>
+          <div class="liquidity-content" id="liquidityContent">
+            <div class="stats-loading">Loading structures...</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loader">
+        <div class="loader-ring"></div>
+        <p class="loader-text">Loading Pattern<span class="gold">X</span></p>
+        <p class="loader-sub" id="loaderSub">Fetching market data...</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
